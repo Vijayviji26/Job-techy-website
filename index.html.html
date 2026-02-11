@@ -1,0 +1,324 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Job Techy</title>
+
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+      font-family: "Segoe UI", sans-serif;
+    }
+
+    body {
+      background: white;
+      color: black;
+      line-height: 1.6;
+    }
+
+    a {
+      text-decoration: none;
+      color: inherit;
+    }
+
+    /* Navbar */
+    header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 20px 80px;
+      background: #ADD8E6;
+      position: sticky;
+      top: 0;
+      z-index: 10;
+    }
+
+    nav a {
+      margin-left: 25px;
+      font-weight: 500;
+    }
+
+    nav a:hover {
+      color: #4f46e5;
+    }
+
+    /* Hero */
+    .hero {
+      padding: 100px 80px;
+      display: flex;
+      gap: 60px;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    /* Slider */
+    .slider {
+      position: relative;
+      width: 420px;
+      height: 280px;
+      overflow: hidden;
+      border-radius: 12px;
+      box-shadow: 0 15px 30px rgba(0,0,0,0.2);
+      flex-shrink: 0;
+    }
+
+    .slide {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: none;
+    }
+
+    .slide.active {
+      display: block;
+    }
+
+    .arrow {
+      position: absolute;
+      top: 50%;
+      transform: translateY(-50%);
+      background: rgba(0,0,0,0.6);
+      border: none;
+      color: white;
+      font-size: 22px;
+      padding: 8px 12px;
+      cursor: pointer;
+      border-radius: 50%;
+    }
+
+    .arrow.left { left: 10px; }
+    .arrow.right { right: 10px; }
+
+    .arrow:hover {
+      background: #4f46e5;
+    }
+
+    .hero-text {
+      max-width: 550px;
+    }
+
+    .hero-text h2 {
+      font-size: 3rem;
+      margin-bottom: 20px;
+    }
+
+    .hero-text span {
+      color: #6366f1;
+    }
+
+    .hero-text p {
+      color: #454545;
+      margin-bottom: 30px;
+      text-align: justify;
+    }
+
+    .btn {
+      padding: 14px 28px;
+      background: #6366f1;
+      color: white;
+      border-radius: 6px;
+      font-weight: bold;
+    }
+
+    .btn:hover {
+      background: #4f46e5;
+    }
+
+    section {
+      padding: 80px;
+    }
+
+    section h3 {
+      font-size: 2rem;
+      margin-bottom: 40px;
+      text-align: center;
+    }
+
+    /* Cards */
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+      gap: 25px;
+    }
+
+    .card {
+      background: #f8fafc;
+      padding: 30px;
+      border-radius: 12px;
+      border: 1px solid #e5e7eb;
+    }
+
+    .card h4 {
+      color: #4f46e5;
+      margin-bottom: 10px;
+    }
+
+    .card p {
+      color: #4b5563;
+    }
+
+    /* Apply Form */
+    form {
+      max-width: 500px;
+      margin: auto;
+      background: #f8fafc;
+      padding: 40px;
+      border-radius: 12px;
+      border: 1px solid #e5e7eb;
+    }
+
+    form input, form textarea {
+      width: 100%;
+      padding: 12px;
+      margin-bottom: 15px;
+      border-radius: 6px;
+      border: 1px solid #d1d5db;
+    }
+
+    form button {
+      width: 100%;
+      padding: 14px;
+      background: #22c55e;
+      border: none;
+      border-radius: 6px;
+      font-weight: bold;
+      cursor: pointer;
+      color: white;
+    }
+
+    footer {
+      text-align: center;
+      padding: 30px;
+      background: #020617;
+      color: #94a3b8;
+    }
+
+    /* Responsive */
+    @media (max-width: 900px) {
+      .hero {
+        flex-direction: column;
+        text-align: center;
+      }
+
+      .slider {
+        width: 100%;
+        max-width: 480px;
+      }
+    }
+  </style>
+</head>
+<body>
+
+<header>
+  <h1>Job Techy</h1>
+  <nav>
+    <a href="#">Home</a>
+    <a href="#">About Us</a>
+    <a href="#courses">Courses</a>
+    <a href="#why">Why Us</a>
+    <a href="#apply">Apply</a>
+    <a href="#">Help</a>
+  </nav>
+</header>
+
+<section class="hero">
+
+  <!-- Image Slider -->
+  <div class="slider">
+    <img src="image1.jpg" class="slide active">
+    <img src="image2.jpg" class="slide">
+    <img src="image3.jpg" class="slide">
+
+    <button class="arrow left" onclick="prevSlide()">&#10094;</button>
+    <button class="arrow right" onclick="nextSlide()">&#10095;</button>
+  </div>
+
+  <!-- Hero Text -->
+  <div class="hero-text">
+    <h2>Step into <span>Corporate Journey</span></h2>
+    <p>
+      Learn industry-ready skills through an intensive, hands-on bootcamp designed by professionals.
+      Work on real-world projects, get 1:1 mentorship from experienced engineers, and prepare for
+      high-paying tech roles with structured interview and placement support.
+    </p>
+    <a href="#apply" class="btn">Apply Now</a>
+  </div>
+
+</section>
+
+<section id="courses">
+  <h3>Our Courses</h3>
+  <div class="grid">
+    <div class="card">
+      <h4>DevOps Bootcamp</h4>
+      <p>AWS, Docker, Kubernetes, CI/CD pipelines.</p>
+    </div>
+    <div class="card">
+      <h4>Full Stack Development</h4>
+      <p>HTML, CSS, JavaScript, React, Node.js.</p>
+    </div>
+    <div class="card">
+      <h4>Cloud Engineering</h4>
+      <p>AWS, Azure, Infrastructure as Code.</p>
+    </div>
+  </div>
+</section>
+
+<section id="why">
+  <h3>Why Choose Us</h3>
+  <div class="grid">
+    <div class="card">
+      <h4>Hands-on Projects</h4>
+      <p>Real-world use cases and live projects.</p>
+    </div>
+    <div class="card">
+      <h4>Expert Mentors</h4>
+      <p>Learn from industry professionals.</p>
+    </div>
+    <div class="card">
+      <h4>Placement Support</h4>
+      <p>Resume prep, mock interviews & referrals.</p>
+    </div>
+  </div>
+</section>
+
+<section id="apply">
+  <h3>Apply Now</h3>
+  <form>
+    <input type="text" placeholder="Full Name" required>
+    <input type="email" placeholder="Email Address" required>
+    <input type="tel" placeholder="Phone Number" required>
+    <textarea rows="4" placeholder="Your Background"></textarea>
+    <button type="submit">Submit Application</button>
+  </form>
+</section>
+
+<footer>
+  © 2026 Job Techy. All rights reserved.
+</footer>
+
+<script>
+  let currentSlide = 0;
+  const slides = document.querySelectorAll(".slide");
+
+  function showSlide(index) {
+    slides.forEach(slide => slide.classList.remove("active"));
+    slides[index].classList.add("active");
+  }
+
+  function nextSlide() {
+    currentSlide = (currentSlide + 1) % slides.length;
+    showSlide(currentSlide);
+  }
+
+  function prevSlide() {
+    currentSlide = (currentSlide - 1 + slides.length) % slides.length;
+    showSlide(currentSlide);
+  }
+</script>
+
+</body>
+</html>
